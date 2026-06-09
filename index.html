@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AXIOME</title>
+<link rel="stylesheet" href="style.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">A</div>
+    <span class="logo-text">AXIOME</span>
+    <button class="collapse-btn" id="collapse-btn" onclick="toggleCollapse()" title="Réduire">&#8249;</button>
+  </div>
+  <span class="nav-label" data-i18n="nav_navigation">Navigation</span>
+  <a class="nav-item active" data-page="home"       onclick="navigate('home')">    <span class="nav-icon"></span><span class="nav-txt" data-i18n="nav_home">ACCUEIL</span></a>
+  <a class="nav-item"        data-page="calc"        onclick="navigate('calc')">    <span class="nav-icon"></span><span class="nav-txt" data-i18n="nav_calc">CALCULATRICE</span></a>
+  <a class="nav-item"        data-page="devis"       onclick="navigate('devis')">   <span class="nav-icon"></span><span class="nav-txt" data-i18n="nav_currency">DEVISES</span></a>
+  <a class="nav-item"        data-page="temp"        onclick="navigate('temp')">    <span class="nav-icon"></span><span class="nav-txt" data-i18n="nav_temp">TEMPÉRATURE</span></a>
+  <span class="nav-label" data-i18n="nav_tools">Outils</span>
+  <a class="nav-item"        data-page="global-hist" onclick="navigate('global-hist')"><span class="nav-icon"></span><span class="nav-txt" data-i18n="nav_history">HISTORIQUE GLOBAL</span></a>
+  <a class="nav-item"        data-page="settings"    onclick="navigate('settings')"><span class="nav-icon"></span><span class="nav-txt" data-i18n="nav_settings">PARAMÈTRES</span></a>
+  <div class="sidebar-footer">
+    <div class="theme-toggle" onclick="toggleTheme()">
+      <span class="nav-txt" data-i18n="nav_theme">THEME</span>
+      <div class="toggle-switch"></div>
+    </div>
+  </div>
+</aside>
+
+<main class="main" id="main-content">
+
+<!-- PAGE ACCUEIL -->
+<section class="page active" id="page-home">
+  <div class="page-bg" style="background-image:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80')"></div>
+  <div class="page-content">
+    <div class="home-hero">
+      <h1>AXIOME</h1>
+      <p data-i18n="home_subtitle">Trois utilitaires essentiels. Une seule interface. Zéro perte de temps.</p>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card calc" onclick="navigate('calc')">
+        <div class="tool-icon"></div>
+        <span class="tool-badge" data-i18n="home_badge_calc">Calcul rapide</span>
+        <h3 data-i18n="nav_calc">Calculatrice</h3>
+        <p data-i18n="home_desc_calc">La puissance du calcul scientifique, la légèreté du web.</p>
+      </div>
+      <div class="tool-card devis" onclick="navigate('devis')">
+        <div class="tool-icon"></div>
+        <span class="tool-badge" data-i18n="home_badge_currency">25+ devises</span>
+        <h3 data-i18n="home_title_currency">Convertisseur de Devises</h3>
+        <p data-i18n="home_desc_currency">Vos transactions mondiales à portée de clic.</p>
+      </div>
+      <div class="tool-card temp" onclick="navigate('temp')">
+        <div class="tool-icon"></div>
+        <span class="tool-badge" data-i18n="home_badge_temp">8 échelles</span>
+        <h3 data-i18n="home_title_temp">Convertisseur de Température</h3>
+        <p data-i18n="home_desc_temp">Maîtrisez les mesures, peu importe l'unité.</p>
+      </div>
+      <div class="tool-card hist-card" onclick="navigate('global-hist')">
+        <div class="tool-icon"></div>
+        <span class="tool-badge" data-i18n="home_badge_hist">Tous modules</span>
+        <h3 data-i18n="nav_history">Historique Global</h3>
+        <p data-i18n="home_desc_hist">Consultez, modifiez et supprimez tous les calculs effectués sur l'application.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE CALCULATRICE -->
+<section class="page" id="page-calc">
+  <div class="page-bg" style="background-image:url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1600&q=80')"></div>
+  <div class="page-content">
+    <div class="topbar">
+      <button class="btn-back" onclick="navigate('home')" data-i18n="btn_back">← Accueil</button>
+      <h2 class="page-title" data-i18n="nav_calc">CALCULATRICE</h2>
+    </div>
+    <div class="calc-wrapper">
+      <div class="calc-display">
+        <div class="calc-expression" id="calc-expr">&nbsp;</div>
+        <div class="calc-result" id="calc-result">0</div>
+      </div>
+      <div class="calc-grid">
+        <button class="calc-btn clear"  onclick="calcClear()">C</button>
+        <button class="calc-btn del"    onclick="calcDel()">⌫</button>
+        <button class="calc-btn op"     onclick="calcSmartParen()">( )</button>
+        <button class="calc-btn op"     onclick="calcInput('÷')">÷</button>
+        <button class="calc-btn num"    onclick="calcInput('7')">7</button>
+        <button class="calc-btn num"    onclick="calcInput('8')">8</button>
+        <button class="calc-btn num"    onclick="calcInput('9')">9</button>
+        <button class="calc-btn op"     onclick="calcInput('×')">×</button>
+        <button class="calc-btn num"    onclick="calcInput('4')">4</button>
+        <button class="calc-btn num"    onclick="calcInput('5')">5</button>
+        <button class="calc-btn num"    onclick="calcInput('6')">6</button>
+        <button class="calc-btn op"     onclick="calcInput('−')">−</button>
+        <button class="calc-btn num"    onclick="calcInput('1')">1</button>
+        <button class="calc-btn num"    onclick="calcInput('2')">2</button>
+        <button class="calc-btn num"    onclick="calcInput('3')">3</button>
+        <button class="calc-btn op"     onclick="calcInput('+')">+</button>
+        <button class="calc-btn num"    onclick="calcPercent()">%</button>
+        <button class="calc-btn num"    onclick="calcInput('0')">0</button>
+        <button class="calc-btn num"    onclick="calcInput('.')">.</button>
+        <button class="calc-btn equals" onclick="calcEquals()">=</button>
+        <button class="calc-btn sci"    onclick="calcSquareRoot()">√</button>
+        <button class="calc-btn sci"    onclick="calcSquare()">x²</button>
+        <button class="calc-btn sci"    onclick="calcFactorial()">n!</button>
+        <button class="calc-btn sci"    onclick="calcInput('π')">π</button>
+      </div>
+    </div>
+    <div class="global-history" id="global-history">
+      <div class="history-title-row">
+        <span class="history-title" data-i18n="hist_calc_title">Historique Calculatrice</span>
+        <button class="btn-clear-hist" onclick="clearHistory()" data-i18n="btn_clear">Effacer</button>
+      </div>
+      <div id="history-list"><div class="hist-empty" data-i18n="hist_empty_calc">Aucun calcul pour l'instant.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE DEVISES -->
+<section class="page" id="page-devis">
+  <div class="page-bg" style="background-image:url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1600&q=80')"></div>
+  <div class="page-content">
+    <div class="topbar">
+      <button class="btn-back" onclick="navigate('home')" data-i18n="btn_back">← Accueil</button>
+      <h2 class="page-title" data-i18n="home_title_currency">Convertisseur de Devises</h2>
+    </div>
+    <div class="converter-wrapper">
+      <div class="conv-card">
+        <div class="conv-field">
+          <label class="conv-label" for="devis-amount" data-i18n="lbl_amount">Montant</label>
+          <input class="conv-input" id="devis-amount" type="number" placeholder="Ex: 10000" min="0"/>
+        </div>
+        <div class="conv-row">
+          <div>
+            <label class="conv-label" for="devis-from" data-i18n="lbl_from">De</label>
+            <div class="conv-select-wrap">
+              <select class="conv-select" id="devis-from"></select>
+              <span class="conv-select-arrow" aria-hidden="true">▼</span>
+            </div>
+          </div>
+          <button class="btn-swap" onclick="swapCurrencies()" title="Inverser les devises">⇄</button>
+          <div>
+            <label class="conv-label" for="devis-to" data-i18n="lbl_to">Vers</label>
+            <div class="conv-select-wrap">
+              <select class="conv-select" id="devis-to"></select>
+              <span class="conv-select-arrow" aria-hidden="true">▼</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn-convert" onclick="convertCurrency()" data-i18n="btn_convert">Convertir</button>
+        <div class="conv-result-box" id="devis-result">
+          <div class="conv-result-label" data-i18n="lbl_result">Résultat</div>
+          <div class="conv-result-value" id="devis-result-val">—</div>
+          <div class="conv-result-sub" id="devis-result-sub"></div>
+          <div class="rate-info" id="devis-rate" style="display:none"></div>
+        </div>
+        <div class="popular-conversions">
+          <div class="popular-title" data-i18n="lbl_quick_conv">Conversions rapides</div>
+          <div class="popular-grid">
+            <div class="popular-chip" onclick="quickConvert('XOF','EUR')">XOF → EUR</div>
+            <div class="popular-chip" onclick="quickConvert('EUR','XOF')">EUR → XOF</div>
+            <div class="popular-chip" onclick="quickConvert('USD','XOF')">USD → XOF</div>
+            <div class="popular-chip" onclick="quickConvert('XOF','USD')">XOF → USD</div>
+            <div class="popular-chip" onclick="quickConvert('EUR','USD')">EUR → USD</div>
+            <div class="popular-chip" onclick="quickConvert('GBP','EUR')">GBP → EUR</div>
+          </div>
+        </div>
+      </div>
+      <div class="global-history" id="devis-history">
+        <div class="history-title-row">
+          <span class="history-title" data-i18n="hist_currency_title">Historique Devises</span>
+          <button class="btn-clear-hist" onclick="clearHistoryType('devis')" data-i18n="btn_clear">Effacer</button>
+        </div>
+        <div id="history-list-devis"><div class="hist-empty" data-i18n="hist_empty_conv">Aucune conversion pour l'instant.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE TEMPÉRATURE -->
+<section class="page" id="page-temp">
+  <div class="page-bg" style="background-image:url('https://images.unsplash.com/photo-1504608524841-42584120d1b0?w=1600&q=80')"></div>
+  <div class="page-content">
+    <div class="topbar">
+      <button class="btn-back" onclick="navigate('home')" data-i18n="btn_back">← Accueil</button>
+      <h2 class="page-title" data-i18n="home_title_temp">Convertisseur de Température</h2>
+    </div>
+    <div class="weather-card" id="weather-card">
+      <div class="weather-loading" id="weather-loading" data-i18n="weather_loading">📡 Récupération de la météo locale…</div>
+      <div class="weather-data" id="weather-data" style="display:none">
+        <div class="weather-left">
+          <div class="weather-temp" id="w-temp">—</div>
+          <div class="weather-desc" id="w-desc">—</div>
+        </div>
+        <div class="weather-right">
+          <div class="weather-loc" id="w-loc">—</div>
+          <div class="weather-detail" id="w-detail">—</div>
+        </div>
+      </div>
+    </div>
+    <div class="converter-wrapper">
+      <div class="temp-card">
+        <div class="conv-field">
+          <label class="conv-label" data-i18n="lbl_value">Valeur à convertir</label>
+          <input class="conv-input" id="temp-input" type="number" placeholder="Ex: 100"/>
+        </div>
+        <div class="conv-row">
+          <div>
+            <label class="conv-label" data-i18n="lbl_from">De</label>
+            <div class="conv-select-wrap">
+              <select class="conv-select" id="temp-from">
+                <option value="C">°C — Celsius</option>
+                <option value="F">°F — Fahrenheit</option>
+                <option value="K">K — Kelvin</option>
+                <option value="R">°R — Rankine</option>
+                <option value="Re">°Ré — Réaumur</option>
+                <option value="N">°N — Newton</option>
+                <option value="Ro">°Rø — Rømer</option>
+                <option value="De">°De — Delisle</option>
+              </select>
+              <span class="conv-select-arrow">▼</span>
+            </div>
+          </div>
+          <button class="btn-swap" onclick="swapTemp()">⇄</button>
+          <div>
+            <label class="conv-label" data-i18n="lbl_to">Vers</label>
+            <div class="conv-select-wrap">
+              <select class="conv-select" id="temp-to">
+                <option value="F">°F — Fahrenheit</option>
+                <option value="C">°C — Celsius</option>
+                <option value="K">K — Kelvin</option>
+                <option value="R">°R — Rankine</option>
+                <option value="Re">°Ré — Réaumur</option>
+                <option value="N">°N — Newton</option>
+                <option value="Ro">°Rø — Rømer</option>
+                <option value="De">°De — Delisle</option>
+              </select>
+              <span class="conv-select-arrow">▼</span>
+            </div>
+          </div>
+        </div>
+        <button class="btn-convert-temp" onclick="convertTemp()" data-i18n="btn_convert">Convertir</button>
+        <div class="temp-result-box" id="temp-result-box">
+          <div class="conv-result-label" data-i18n="lbl_result">Résultat</div>
+          <div class="temp-result-value" id="temp-result-val">—</div>
+          <div class="conv-result-sub" id="temp-result-sub"></div>
+        </div>
+        <div class="temp-all-results" id="temp-all-results"></div>
+        <div class="temp-gauge" id="temp-gauge" style="display:none">
+          <div class="gauge-label" data-i18n="gauge_label">Échelle thermique (−50°C → +60°C)</div>
+          <div class="gauge-bar"><div class="gauge-cursor" id="gauge-cursor"></div></div>
+          <div class="gauge-labels"><span>-50°C</span><span>0°C</span><span>+60°C</span></div>
+        </div>
+      </div>
+      <div class="global-history" id="temp-history">
+        <div class="history-title-row">
+          <span class="history-title" data-i18n="hist_temp_title">Historique températures</span>
+          <button class="btn-clear-hist" onclick="clearHistoryType('temp')" data-i18n="btn_clear">Effacer</button>
+        </div>
+        <div id="history-list-temp"><div class="hist-empty" data-i18n="hist_empty_conv">Aucune conversion pour l'instant.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE HISTORIQUE GLOBAL -->
+<section class="page" id="page-global-hist">
+  <div class="page-bg" style="background-image:url('https://images.unsplash.com/photo-1484417894907-623942c8ee29?w=1600&q=80')"></div>
+  <div class="page-content">
+    <div class="topbar">
+      <button class="btn-back" onclick="navigate('home')" data-i18n="btn_back">← Accueil</button>
+      <h2 class="page-title" data-i18n="nav_history">Historique Global</h2>
+      <button class="btn-danger" style="margin-left:auto" onclick="clearAllHistory()" data-i18n="btn_clear_all">🗑 Tout effacer</button>
+    </div>
+    <div class="gh-filter-bar">
+      <button class="gh-filter active" data-filter="all"   onclick="setGhFilter('all')"   data-i18n="filter_all">Tous</button>
+      <button class="gh-filter"        data-filter="calc"  onclick="setGhFilter('calc')"  data-i18n="nav_calc">Calculatrice</button>
+      <button class="gh-filter"        data-filter="devis" onclick="setGhFilter('devis')" data-i18n="nav_currency">Devises</button>
+      <button class="gh-filter"        data-filter="temp"  onclick="setGhFilter('temp')"  data-i18n="nav_temp_short">Températures</button>
+    </div>
+    <div class="gh-search-bar">
+      <input class="gh-search-input" id="gh-search" type="text" data-i18n-placeholder="search_placeholder" placeholder="🔍 Rechercher dans l'historique…" oninput="renderGlobalHistory()"/>
+    </div>
+    <div class="gh-list" id="gh-list">
+      <div class="hist-empty" data-i18n="hist_empty_global">Aucune entrée pour l'instant.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL ÉDITION HISTORIQUE -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 data-i18n="modal_edit_title">✏️ Modifier l'entrée</h3>
+      <button class="modal-close" onclick="closeEditModal()">✕</button>
+    </div>
+    <p class="modal-desc" data-i18n="modal_edit_desc">Modifiez l'expression ou le résultat de cette entrée.</p>
+    <div class="edit-form">
+      <label class="conv-label" data-i18n="lbl_expression">Expression</label>
+      <input class="conv-input" id="edit-expr" type="text" style="margin-bottom:14px"/>
+      <label class="conv-label" data-i18n="lbl_result">Résultat</label>
+      <input class="conv-input" id="edit-result" type="text"/>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="btn-convert" style="flex:1" onclick="saveEditModal()" data-i18n="btn_save">💾 Sauvegarder</button>
+      <button class="btn-danger"  style="flex:1;padding:15px" onclick="closeEditModal()" data-i18n="btn_cancel">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE PARAMÈTRES -->
+<section class="page" id="page-settings">
+  <div class="page-bg" style="background-image:url('https://images.unsplash.com/photo-1618044733300-9472054094ee?w=1600&q=80')"></div>
+  <div class="page-content">
+    <div class="topbar">
+      <button class="btn-back" onclick="navigate('home')" data-i18n="btn_back">← Accueil</button>
+      <h2 class="page-title" data-i18n="nav_settings">Paramètres</h2>
+    </div>
+    <div class="settings-grid">
+      <!-- Apparence -->
+      <div class="settings-card">
+        <h3 class="settings-section-title" data-i18n="set_appearance">Apparence</h3>
+        <div class="settings-row">
+          <div><div class="settings-label" data-i18n="set_dark_mode">Mode sombre</div><div class="settings-sub" data-i18n="set_dark_mode_sub">Changer entre thème clair et sombre</div></div>
+          <div class="toggle-pill" id="theme-pill" onclick="toggleTheme()"><div class="pill-knob"></div></div>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label" data-i18n="set_accent">Couleur d'accentuation</div><div class="settings-sub" data-i18n="set_accent_sub">Teinte principale de l'interface</div></div>
+          <div class="color-picker-row">
+            <div class="color-dot active" data-color="#5B4BF5" style="background:#5B4BF5" onclick="setAccent('#5B4BF5','#3d2fd4')"></div>
+            <div class="color-dot" data-color="#00C8A0" style="background:#00C8A0" onclick="setAccent('#00C8A0','#009e7e')"></div>
+            <div class="color-dot" data-color="#FF6B6B" style="background:#FF6B6B" onclick="setAccent('#FF6B6B','#e04b4b')"></div>
+            <div class="color-dot" data-color="#F5A623" style="background:#F5A623" onclick="setAccent('#F5A623','#d48a0a')"></div>
+            <div class="color-dot" data-color="#E91E8C" style="background:#E91E8C" onclick="setAccent('#E91E8C','#b8186e')"></div>
+          </div>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label" data-i18n="set_font_size">Taille de police</div><div class="settings-sub" data-i18n="set_font_size_sub">Ajustez la taille des textes</div></div>
+          <select class="settings-select" id="font-size-sel" onchange="setFontSize(this.value)">
+            <option value="14" data-i18n="font_small">Petite</option>
+            <option value="16" selected data-i18n="font_normal">Normale</option>
+            <option value="18" data-i18n="font_large">Grande</option>
+            <option value="20" data-i18n="font_xlarge">Très grande</option>
+          </select>
+        </div>
+      </div>
+      <!-- Calculatrice -->
+      <div class="settings-card">
+        <h3 class="settings-section-title" data-i18n="nav_calc">Calculatrice</h3>
+        <div class="settings-row">
+          <div><div class="settings-label" data-i18n="set_haptic">Vibration tactile</div><div class="settings-sub" data-i18n="set_haptic_sub">Retour haptique sur mobile</div></div>
+          <div class="toggle-pill" id="haptic-pill" onclick="toggleSetting('haptic')"><div class="pill-knob"></div></div>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label" data-i18n="set_sound">Son des touches</div><div class="settings-sub" data-i18n="set_sound_sub">Clic sonore lors des saisies</div></div>
+          <div class="toggle-pill" id="sound-pill" onclick="toggleSetting('sound')"><div class="pill-knob"></div></div>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label" data-i18n="set_decimals">Précision décimale</div><div class="settings-sub" data-i18n="set_decimals_sub">Nombre de décimales affichées</div></div>
+          <select class="settings-select" id="decimal-sel" onchange="setSetting('decimals',parseInt(this.value))">
+            <option value="2" data-i18n="dec_2">2 décimales</option>
+            <option value="4" selected data-i18n="dec_4">4 décimales</option>
+            <option value="6" data-i18n="dec_6">6 décimales</option>
+            <option value="10" data-i18n="dec_10">10 décimales</option>
+          </select>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label" data-i18n="set_separator">Séparateur milliers</div><div class="settings-sub" data-i18n="set_separator_sub">Afficher les espaces dans les grands nombres</div></div>
+          <div class="toggle-pill active" id="sep-pill" onclick="toggleSetting('separator')"><div class="pill-knob"></div></div>
+        </div>
+      </div>
+      <!-- Devises -->
+      <div class="settings-card">
+        <h3 class="settings-section-title" data-i18n="nav_currency">Devises</h3>
+        <div class="settings-row">
+          <div><div class="settings-label" data-i18n="set_default_from">Devise par défaut (source)</div></div>
+          <select class="settings-select" id="default-from-sel" onchange="setSetting('defaultFrom',this.value)">
+            <option value="XOF" selected>XOF — Franc CFA</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="USD">USD — Dollar US</option>
+          </select>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label" data-i18n="set_default_to">Devise par défaut (cible)</div></div>
+          <select class="settings-select" id="default-to-sel" onchange="setSetting('defaultTo',this.value)">
+            <option value="EUR" selected>EUR — Euro</option>
+            <option value="USD">USD — Dollar US</option>
+            <option value="XOF">XOF — Franc CFA</option>
+          </select>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label" data-i18n="set_live_rates">Actualisation automatique</div><div class="settings-sub" data-i18n="set_live_rates_sub">Tenter de récupérer les taux en ligne</div></div>
+          <div class="toggle-pill" id="live-rate-pill" onclick="toggleSetting('liveRates')"><div class="pill-knob"></div></div>
+        </div>
+      </div>
+      <!-- Données -->
+      <div class="settings-card">
+        <h3 class="settings-section-title" data-i18n="set_data_privacy">Données & Confidentialité</h3>
+        <div class="settings-row">
+          <div><div class="settings-label" data-i18n="set_save_hist">Sauvegarder l'historique</div><div class="settings-sub" data-i18n="set_save_hist_sub">Conserver l'historique entre les sessions</div></div>
+          <div class="toggle-pill active" id="save-hist-pill" onclick="toggleSetting('saveHistory')"><div class="pill-knob"></div></div>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label" data-i18n="set_clear_hist">Effacer tout l'historique</div><div class="settings-sub" data-i18n="set_clear_hist_sub">Supprimer toutes les entrées sauvegardées</div></div>
+          <button class="btn-danger" onclick="clearAllHistory()" data-i18n="btn_clear">Effacer</button>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label" data-i18n="set_reset">Réinitialiser les paramètres</div><div class="settings-sub" data-i18n="set_reset_sub">Remettre tous les réglages par défaut</div></div>
+          <button class="btn-danger" onclick="resetSettings()" data-i18n="btn_reset">Réinitialiser</button>
+        </div>
+      </div>
+      <!-- Langue -->
+      <div class="settings-card">
+        <h3 class="settings-section-title" data-i18n="set_lang_region">Langue & Région</h3>
+        <div class="settings-row">
+          <div><div class="settings-label" data-i18n="set_language">Langue</div></div>
+          <select class="settings-select" id="lang-sel" onchange="setLanguage(this.value)">
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+        <div class="settings-row">
+          <div><div class="settings-label" data-i18n="set_num_format">Format de nombres</div></div>
+          <select class="settings-select" id="num-format-sel" onchange="setSetting('numFormat',this.value)">
+            <option value="fr-FR">1 234,56 (FR)</option>
+            <option value="en-US">1,234.56 (US)</option>
+          </select>
+        </div>
+      </div>
+      <!-- À propos -->
+      <div class="settings-card">
+        <h3 class="settings-section-title" data-i18n="set_about">À propos</h3>
+        <div class="settings-row"><div><div class="settings-label" data-i18n="about_version">Version</div></div><span class="settings-val">AXIOME v3.0</span></div>
+        <div class="settings-row"><div><div class="settings-label" data-i18n="about_dev">Développeur</div></div><span class="settings-val">AXIOME Team</span></div>
+        <div class="settings-row"><div><div class="settings-label" data-i18n="about_license">Licence</div></div><span class="settings-val">MIT</span></div>
+        <div class="settings-row"><div><div class="settings-label" data-i18n="nav_calc">Calculatrice</div></div><span class="settings-val">✅ Standard + Scientifique</span></div>
+        <div class="settings-row"><div><div class="settings-label" data-i18n="nav_currency">Devises</div></div><span class="settings-val">✅ 25+ devises</span></div>
+        <div class="settings-row"><div><div class="settings-label" data-i18n="nav_temp_short">Températures</div></div><span class="settings-val">✅ 8 échelles + Météo GPS</span></div>
+        <div class="settings-row"><div><div class="settings-label" data-i18n="nav_history">Historique Global</div></div><span class="settings-val">✅ Consulter, modifier, supprimer</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
